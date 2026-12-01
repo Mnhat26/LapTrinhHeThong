@@ -1,0 +1,6 @@
+# Giữ xuống dòng kiểu Unix (LF) cho mọi file text, kể cả khi clone trên Windows
+# (Git for Windows mặc định bật autocrlf). Code và script chạy trên NetBSD,
+# CRLF sẽ làm hỏng script sh.
+* text=auto eol=lf
+
+*.png binary
