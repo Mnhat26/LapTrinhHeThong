@@ -176,18 +176,7 @@ Lần chạy gần nhất: 219/219 test pass. Duyệt cả `/etc` lẫn `/usr/in
 
 ---
 
-## 5. Phân công gợi ý (4 người)
-
-| Thành viên | Phụ trách | Phần trong báo cáo |
-|---|---|---|
-| A | `main.c`, `Makefile`, ghép các module | Tổng quan, cách dùng, xử lý tuỳ chọn và lỗi |
-| B | `mode.c` | Cấu trúc `st_mode`, loại file, quyền, setuid/setgid/sticky |
-| C | `info.c` | `lstat`/`stat`, inode, owner/group, thời gian, symlink |
-| D | `walk.c`, `tests/test.sh` | Duyệt thư mục, kiểm thử, ảnh chụp kết quả |
-
----
-
-## 6. Câu hỏi vấn đáp hay gặp
+## 5. Câu hỏi vấn đáp hay gặp
 
 - **`stat()` và `lstat()` khác nhau thế nào?** `stat()` đi theo symlink tới file đích; `lstat()` trả thông tin của chính symlink. Với file thường thì hai hàm cho kết quả như nhau.
 - **Hard link và symlink khác nhau thế nào?** Hard link là thêm một tên trỏ vào **cùng một inode** (nên `Links` tăng lên, inode giống nhau). Symlink là **một inode riêng** chứa đường dẫn tới file đích, và có thể bị hỏng khi file đích bị xoá.
@@ -203,7 +192,7 @@ Lần chạy gần nhất: 219/219 test pass. Duyệt cả `/etc` lẫn `/usr/in
 
 ---
 
-## 7. Hạn chế đã biết
+## 6. Hạn chế đã biết
 
 - **Chưa build/test trên Linux.** Code đã có `#ifdef` cho Linux nhưng chưa được kiểm chứng. Riêng `tests/test.sh` dùng cú pháp `stat -f` của BSD nên chỉ chạy trên NetBSD/FreeBSD.
 - **Với `-r`, đường dẫn không được dài quá `PATH_MAX`** (1024 byte trên NetBSD). Mục nào sâu hơn sẽ bị báo `File name too long` (kèm đường dẫn đầy đủ) và bỏ qua, chương trình vẫn làm tiếp các mục khác.
